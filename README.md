@@ -14,7 +14,7 @@ Small, handy Windows tools by **GG** — free to download, ready to run, no inst
 | **Secure Delete** | Permanently erase a folder (overwrite, rename, delete) | 🚧 Coming soon | — |
 | **Calibre Library Audit** | Read-only health check for a Calibre library | 🚧 Coming soon | — |
 | **Music Library Audit** | Read-only health check for a music folder | 🚧 Coming soon | — |
-| <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | A small game | ✅ Available | — |
+| <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | A small game | ✅ Available | [Latest release](../../releases?q=limone&expanded=true) |
 
 ## How to install
 
