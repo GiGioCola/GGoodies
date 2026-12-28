@@ -10,11 +10,11 @@ Small, handy Windows tools by **GG** — free to download, ready to run, no inst
 
 | Tool | What it does | Status | Download |
 |------|--------------|--------|----------|
-| <img src="tools/pinzo/pinzo.png" width="32"> [**Pinzo**](tools/pinzo/README.md) | Merge PDFs and images into a single PDF, with a friendly paper-clip mascot | ✅ Available | [Latest release](../../releases?q=pinzo-v&expanded=true) |
+| <img src="tools/pinzo/pinzo.png" width="32"> [**Pinzo**](tools/pinzo/README.md) | Merge PDFs and images into a single PDF, with a friendly paper-clip mascot | ✅ Available | [Latest release](../../releases?q=pinzo&expanded=true) |
 | **Secure Delete** | Permanently erase a folder (overwrite, rename, delete) | 🚧 Coming soon | — |
 | **Calibre Library Audit** | Read-only health check for a Calibre library | 🚧 Coming soon | — |
 | **Music Library Audit** | Read-only health check for a music folder | 🚧 Coming soon | — |
-| [**Lemon Game**](tools/lemon-game/README.md) | A small game | 🚧 Coming soon | — |
+| <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | A small game | ✅ Available | — |
 
 ## How to install
 

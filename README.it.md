@@ -10,11 +10,11 @@ Piccoli strumenti per Windows realizzati da **GG** — gratuiti, pronti all'uso,
 
 | Strumento | Cosa fa | Stato | Download |
 |-----------|---------|-------|----------|
-| <img src="tools/pinzo/pinzo.png" width="32"> [**Pinzo**](tools/pinzo/README.md) | Unisce PDF e immagini in un unico PDF, con una simpatica graffetta come mascotte | ✅ Disponibile | [Ultima release](../../releases?q=pinzo-v&expanded=true) |
+| <img src="tools/pinzo/pinzo.png" width="32"> [**Pinzo**](tools/pinzo/README.md) | Unisce PDF e immagini in un unico PDF, con una simpatica graffetta come mascotte | ✅ Disponibile | [Ultima release](../../releases?q=pinzo&expanded=true) |
 | **Elimina sicuro** | Elimina in modo definitivo una cartella (sovrascrive, rinomina, cancella) | 🚧 In arrivo | — |
 | **Controllo libreria Calibre** | Controllo in sola lettura di una libreria Calibre | 🚧 In arrivo | — |
 | **Controllo libreria musicale** | Controllo in sola lettura di una cartella musicale | 🚧 In arrivo | — |
-| [**Lemon Game**](tools/lemon-game/README.md) | Un piccolo gioco | 🚧 In arrivo | — |
+| <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | Un piccolo gioco | ✅ Disponibile | — |
 
 ## Come installare
 

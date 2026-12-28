@@ -1,3 +1,5 @@
 # Lemon Game – Changelog / Novità
 
-No releases yet. / Nessuna release ancora.
+## 1.0.0 – 2026-12-28
+
+First release.
