@@ -1,0 +1,12 @@
+# Binaries go in GitHub Releases, never in the repo tree
+*.exe
+*.msi
+*.zip
+*.7z
+notes.md
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
