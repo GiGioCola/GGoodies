@@ -8,6 +8,26 @@
 - **Docs:** `tools/<tool>/README.md` (EN + IT) and `tools/<tool>/CHANGELOG.md`.
 - Bump the version in the private source repo first, rebuild the exe, then publish here.
 
+## One-time setup / Configurazione iniziale
+
+- Install the [GitHub CLI](https://cli.github.com/) and sign in with the account that owns this repo: `gh auth login`.
+- Set `GGOODIES_REPO` (format `owner/name`) so `publish.ps1` knows where to publish. It saves typing `-Repo` every time. Permanent, per user:
+
+  ```powershell
+  [Environment]::SetEnvironmentVariable("GGOODIES_REPO", "owner/GGoodies", "User")
+  ```
+
+  Open a new terminal afterwards. For the current session only: `$env:GGOODIES_REPO = "owner/GGoodies"`.
+- Check which account is active with `gh auth status` (switch with `gh auth switch`).
+
+`GGOODIES_REPO` serve a dire allo script su quale repo pubblicare; si imposta una volta sola.
+
+## What `SHA256SUMS.txt` is for / A cosa serve `SHA256SUMS.txt`
+
+It holds the SHA-256 fingerprint of the exe. Anyone can run `Get-FileHash <file> -Algorithm SHA256` and compare: if the values match, the file is intact and unmodified (not corrupted, not replaced by a third-party mirror). It does not replace code signing.
+
+Contiene l'impronta SHA-256 dell'exe: chi scarica può confrontarla con `Get-FileHash` per verificare che il file sia integro e non alterato. Non sostituisce la firma del codice.
+
 ## Steps / Passi
 
 1. Build the exe in the private repo (e.g. `pdf-merge\build-exe.cmd`).

@@ -4,6 +4,8 @@
 *.zip
 *.7z
 notes.md
+# Personal, machine-specific notes (never committed)
+*.local.md
 Thumbs.db
 .DS_Store
 
