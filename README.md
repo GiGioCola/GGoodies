@@ -16,6 +16,7 @@ Small, handy Windows tools by **GG** — free to download, ready to run, no inst
 | **Music Library Audit** | Read-only health check for a music folder | 🚧 Coming soon | — |
 | <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | A small game | ✅ Available | [Latest release](../../releases?q=limone&expanded=true) |
 | <img src="tools/renamify-desktop/icon.png" width="32"> [**Renamify Desktop**](tools/renamify-desktop/README.md) | A fast and safe desktop batch file renamer | ✅ Available | [Latest release](../../releases?q=renamify&expanded=true) |
+| <img src="tools/ggpix-studio/icon.png" width="32"> [**GGPix Studio**](ggpix-studio/README.md) | Desktop app to batch convert, resize, crop, and remove image backgrounds | ✅ Available | [Latest release](../../releases?q=ggpix&expanded=true) |
 
 
 ## How to install

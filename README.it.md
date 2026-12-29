@@ -16,6 +16,7 @@ Piccoli strumenti per Windows realizzati da **GG** — gratuiti, pronti all'uso,
 | **Controllo libreria musicale** | Controllo in sola lettura di una cartella musicale | 🚧 In arrivo | — |
 | <img src="tools/lemon-game/lemon-game.png" width="32"> [**Lemon Game**](tools/lemon-game/README.md) | Un piccolo gioco | ✅ Disponibile | [Ultima release](../../releases?q=limone&expanded=true) |
 | <img src="tools/renamify-desktop/icon.png" width="32"> [**Renamify Desktop**](tools/renamify-desktop/README.md) | App desktop veloce e sicura per rinominare file in blocco | ✅ Disponibile | [Ultima release](../../releases?q=renamify&expanded=true) |
+| <img src="tools/ggpix-studio/icon.png" width="32"> [**GGPix Studio**](ggpix-studio/README.md) | App desktop per convertire, ridimensionare, ritagliare e scontornare immagini in blocco | ✅ Disponibile | [Ultima release](../../releases?q=ggpix&expanded=true) |
 
 ## Come installare
 
