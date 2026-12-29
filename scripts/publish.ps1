@@ -1,19 +1,21 @@
 <#
 .SYNOPSIS
-  Publishes a tool release (exe + SHA256SUMS) to the GGoodies showcase repo.
+  Publishes a tool release (exe or zipped folder + SHA256SUMS) to the GGoodies showcase repo.
 
 .EXAMPLE
+  # Single .exe
   .\scripts\publish.ps1 -Tool pinzo -DisplayName Pinzo -Version 1.0.0 `
       -ExePath C:\path\to\Pinzo.exe -Repo your-user/ggoodies
 
-  Creates a DRAFT release tagged pinzo-v1.0.0. Review it on GitHub, then publish
-  it from the web UI (or re-run with -Publish to publish right away).
+  # Folder (--onedir build)
+  .\scripts\publish.ps1 -Tool ggpix-studio -DisplayName "GGPix Studio" -Version 1.1.0 `
+      -ExePath C:\path\to\dist\ggpix-studio -Repo your-user/ggoodies
 #>
 param(
-    [Parameter(Mandatory)] [string] $Tool,         # slug, lowercase: pinzo, secure-delete, ...
-    [Parameter(Mandatory)] [string] $DisplayName,  # human name: Pinzo, Secure Delete, ...
+    [Parameter(Mandatory)] [string] $Tool,         # slug, lowercase: pinzo, ggpix-studio, ...
+    [Parameter(Mandatory)] [string] $DisplayName,  # human name: Pinzo, GGPix Studio, ...
     [Parameter(Mandatory)] [string] $Version,      # semver without "v": 1.0.0
-    [Parameter(Mandatory)] [string] $ExePath,
+    [Parameter(Mandatory)] [Alias('Path')] [string] $ExePath, # file .exe OR folder (--onedir)
     [string] $Repo = $env:GGOODIES_REPO,           # owner/name of the PUBLIC showcase repo
     [string] $NotesFile,                           # optional markdown with the release notes
     [string] $Platform = 'win-x64',
@@ -25,20 +27,33 @@ $ErrorActionPreference = 'Stop'
 
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'GitHub CLI (gh) not found. Install it and run: gh auth login' }
 if (-not $Repo) { throw 'Specify -Repo owner/name or set the GGOODIES_REPO environment variable.' }
-if ($Tool -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw 'Tool must be a lowercase slug, e.g. secure-delete.' }
+if ($Tool -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw 'Tool must be a lowercase slug, e.g. ggpix-studio.' }
 if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw 'Version must look like 1.2.3 (no leading v).' }
-if (-not (Test-Path -LiteralPath $ExePath -PathType Leaf)) { throw "File not found: $ExePath" }
+if (-not (Test-Path -LiteralPath $ExePath)) { throw "Path not found: $ExePath" }
 
+$isDir = Test-Path -LiteralPath $ExePath -PathType Container
 $tag = "$Tool-v$Version"
-$ext = [IO.Path]::GetExtension($ExePath)
+$ext = if ($isDir) { '.zip' } else { [IO.Path]::GetExtension($ExePath) }
 $assetName = "$Tool-$Version-$Platform$ext"
 
-# Stage assets in a temp folder so the original file is never touched
+# Stage assets in a temp folder so the original file/folder is never touched
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("ggoodies-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     $asset = Join-Path $stage $assetName
-    Copy-Item -LiteralPath $ExePath -Destination $asset
+
+    if ($isDir) {
+        Write-Host "Compressing folder '$ExePath' into $assetName..."
+        # Comprime il contenuto della cartella in modo pulito
+        $sourceItems = Join-Path (Resolve-Path -LiteralPath $ExePath) '*'
+        Compress-Archive -Path $sourceItems -DestinationPath $asset -CompressionLevel Optimal
+        $installDesc = "Windows 10/11 64-bit, extract the ZIP and run ``$Tool.exe`` / estrai lo ZIP e avvia ``$Tool.exe``"
+    }
+    else {
+        Copy-Item -LiteralPath $ExePath -Destination $asset
+        $installDesc = "Windows 10/11 64-bit, no installation / senza installazione"
+    }
+
     $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLower()
     $sums = Join-Path $stage 'SHA256SUMS.txt'
     [IO.File]::WriteAllText($sums, "$hash  $assetName`n", (New-Object Text.UTF8Encoding($false)))
@@ -49,7 +64,7 @@ try {
     $body += @"
 ## Download / Scarica
 
-- ``$assetName`` - Windows 10/11 64-bit, no installation / senza installazione
+- ``$assetName`` - $installDesc
 
 **SHA-256**
 
